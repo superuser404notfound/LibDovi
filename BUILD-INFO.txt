@@ -2,21 +2,21 @@
 
 Written by build.sh after packaging.
 
-Built      2026-11-08T08:36:37Z
-Repo HEAD  5f46850ff2a26fba5f1ccb9939444d409aadd27c
-build.sh   sha256 5133346a7cff1c0e55a403a6afedf38e5fbff0e4ffd3361401443236c90c28fc
+Built      2026-12-24T16:55:11Z
+Repo HEAD  2543e6e52708ef973f496dbaf8450aa00ebf05fb
+build.sh   sha256 5a8aad613ceda423ee81d4fca20641d80e25ccb78ba9c865e2eb4b6186556ff5
 
 ## Host and toolchain
-macOS      27.0 (26A428), arm64
-Xcode      Xcode 27.2 Build version 27B52
-clang      Apple clang version 21.0.0 (clang-2100.4.1.1)
-SDK        iphoneos 27.2 (24B8118)
-SDK        iphonesimulator 27.2 (24B8118)
-SDK        appletvos 27.2 (24K122)
-SDK        appletvsimulator 27.2 (24K122)
-SDK        xros 27.2 (24N120)
-SDK        xrsimulator 27.2 (24N120)
-SDK        macosx 27.2 (26B118)
+macOS      27.2.1 (26B131), arm64
+Xcode      Xcode 27.3 Build version 27C47
+clang      Apple clang version 21.0.0 (clang-2100.5.3.3)
+SDK        iphoneos 27.3 (24C60)
+SDK        iphonesimulator 27.3 (24C60)
+SDK        appletvos 27.3 (24K308)
+SDK        appletvsimulator 27.3 (24K308)
+SDK        xros 27.3 (24N308)
+SDK        xrsimulator 27.3 (24N308)
+SDK        macosx 27.3 (26C57)
 rustup     stable-aarch64-apple-darwin (default)
 rustc      rustc 1.96.0 (ac68faa20 2026-05-25)
 rustc      binary: rustc
@@ -34,7 +34,7 @@ crate      dolby_vision, cargo cbuild --release --locked --features capi
 Cargo.lock sha256 5c9f344b8a49f684e409af8304e4e175618098c9b24ed8acafc5f1a469088814 (copy: BUILD-INFO.Cargo.lock)
 
 ## Resolved dependencies (aarch64-apple-tvos; the lock is shared by every slice)
-dolby_vision v3.4.0 (/Volumes/Dev/Dev/LibDovi/build/dovi_tool/dolby_vision)
+dolby_vision v3.4.0 (/Volumes/Dev/Dev/LibDovi-catalyst/build/dovi_tool/dolby_vision)
 ├── anyhow v1.0.102
 ├── bitvec v1.0.1
 │   ├── funty v2.0.0
@@ -72,6 +72,8 @@ dolby_vision v3.4.0 (/Volumes/Dev/Dev/LibDovi/build/dovi_tool/dolby_vision)
     └── serde_core v1.0.228
 
 ## Shipped files (sha256)
+9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/ios-arm64_x86_64-maccatalyst/Headers/dovi.h
+21aac16e6918e2241ad192397fe062f670ff180d0e0b1ebd86a45d8af7136b85  Dovi.xcframework/ios-arm64_x86_64-maccatalyst/libdovi.a
 9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/ios-arm64_x86_64-simulator/Headers/dovi.h
 4990e3dd7ad2af7e43de8b874ad3a9e2608cc7750fe746b82fd5d6a6d19600d4  Dovi.xcframework/ios-arm64_x86_64-simulator/libdovi.a
 9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/ios-arm64/Headers/dovi.h
