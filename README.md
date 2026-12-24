@@ -7,7 +7,7 @@ Used by [AetherEngine](https://github.com/superuser404notfound/AetherEngine) to 
 ## Consuming
 
 ```swift
-.package(url: "https://github.com/superuser404notfound/LibDovi", from: "2.2.0"),
+.package(url: "https://github.com/superuser404notfound/LibDovi", from: "2.3.0"),
 // then add the product:
 .product(name: "Dovi", package: "LibDovi"),
 ```
@@ -22,26 +22,28 @@ Used by [AetherEngine](https://github.com/superuser404notfound/AetherEngine) to 
 
 ## Slices
 
-`Dovi.xcframework` ships seven slices:
+`Dovi.xcframework` ships eight slices:
 
 - `macos-arm64_x86_64` (fat: Apple Silicon + Intel Macs)
 - `ios-arm64` (device)
 - `ios-arm64_x86_64-simulator` (fat: Apple Silicon + Intel Macs)
+- `ios-arm64_x86_64-maccatalyst` (Mac Catalyst, fat: Apple Silicon + Intel Macs)
 - `tvos-arm64` (device)
 - `tvos-arm64-simulator` (Apple Silicon only)
 - `xros-arm64` (device)
 - `xros-arm64-simulator` (Apple Silicon only)
 
-Minimum deployment tvOS 17.0 / iOS 16.0 / visionOS 1.0. The tvOS and visionOS simulators stay arm64-only: there is no Intel Vision Pro, and `x86_64-apple-tvos` is a low-tier Rust target with no prebuilt std (would need nightly + `-Z build-std`) whose Intel-Mac tvOS-simulator use is not worth that cost. Everything is built with stable Rust.
+Minimum deployment tvOS 17.0 / iOS 16.0 / visionOS 1.0. Mac Catalyst follows the iOS floor, and iOS 16 there means macOS 13. The tvOS and visionOS simulators stay arm64-only: there is no Intel Vision Pro, and `x86_64-apple-tvos` is a low-tier Rust target with no prebuilt std (would need nightly + `-Z build-std`) whose Intel-Mac tvOS-simulator use is not worth that cost. Everything is built with stable Rust.
 
 ## Rebuilding
 
-`./build.sh` cross-compiles libdovi (`dolby_vision` 3.4.0, `capi` feature) via `cargo-c` for each slice and assembles the XCFramework. Requires Rust stable (the tvOS and visionOS targets are tier-2 with prebuilt std) and `cargo-c`:
+`./build.sh` cross-compiles libdovi (`dolby_vision` 3.4.0, `capi` feature) via `cargo-c` for each slice and assembles the XCFramework. Requires Rust stable (the tvOS, visionOS and Mac Catalyst targets are tier-2 with prebuilt std) and `cargo-c`:
 
 ```sh
 rustup target add aarch64-apple-tvos aarch64-apple-tvos-sim \
     aarch64-apple-ios aarch64-apple-ios-sim \
     aarch64-apple-visionos aarch64-apple-visionos-sim \
+    aarch64-apple-ios-macabi x86_64-apple-ios-macabi \
     x86_64-apple-ios x86_64-apple-darwin
 cargo install cargo-c
 ./build.sh

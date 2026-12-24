@@ -3,16 +3,17 @@
 # Usage: ./build.sh
 # Outputs: ~/Dev/LibDovi/Dovi.xcframework
 #
-# Seven xcframework slices:
+# Eight xcframework slices:
 #   macos-arm64_x86_64            (fat: Apple Silicon + Intel Macs)
 #   ios-arm64                     (device)
 #   ios-arm64_x86_64-simulator    (fat: Apple Silicon + Intel Macs)
 #   tvos-arm64                    (device)
 #   tvos-arm64-simulator          (Apple Silicon only)
+#   ios-arm64_x86_64-maccatalyst  (fat: Mac Catalyst)
 #   xros-arm64                    (device)
 #   xros-arm64-simulator          (Apple Silicon only)
 #
-# x86_64 is included for macOS and the iOS simulator (Intel-Mac support). The
+# x86_64 is included for macOS, Mac Catalyst and the iOS simulator (Intel-Mac support). The
 # tvOS simulator stays arm64-only: x86_64-apple-tvos is a low-tier Rust target
 # with no prebuilt std (would need nightly + build-std), and Intel-Mac tvOS
 # *simulator* use is not worth that cost. Everything here is stable Rust.
@@ -42,6 +43,7 @@ rustup target add \
     aarch64-apple-tvos aarch64-apple-tvos-sim \
     aarch64-apple-ios aarch64-apple-ios-sim \
     aarch64-apple-visionos aarch64-apple-visionos-sim \
+    aarch64-apple-ios-macabi x86_64-apple-ios-macabi \
     x86_64-apple-darwin x86_64-apple-ios
 
 # dolby_vision 3.4.0 lives in the dovi_tool repo at tag libdovi-3.4.0
@@ -116,6 +118,9 @@ build_slice aarch64-apple-tvos-sim appletvsimulator "-mtvos-simulator-version-mi
 build_slice aarch64-apple-ios      iphoneos         "-mios-version-min=16.0"
 build_slice aarch64-apple-ios-sim  iphonesimulator  "-mios-simulator-version-min=16.0"
 build_slice x86_64-apple-ios       iphonesimulator  "-mios-simulator-version-min=16.0"
+# Mac Catalyst (iOS 16 is macOS 13; the C side needs the -target form, there is no version-min flag for it)
+build_slice aarch64-apple-ios-macabi macosx         "-target arm64-apple-ios16.0-macabi"
+build_slice x86_64-apple-ios-macabi  macosx         "-target x86_64-apple-ios16.0-macabi"
 # visionOS
 build_slice aarch64-apple-visionos     xros        "-mtargetos=xros1.0"
 build_slice aarch64-apple-visionos-sim xrsimulator "-mtargetos=xros1.0-simulator"
@@ -168,14 +173,16 @@ module Dovi {
 MODULEMAP
 }
 
-# Fat macOS + iOS-simulator slices via lipo (arm64 + x86_64); single-arch for
+# Fat macOS, Mac Catalyst and iOS-simulator slices via lipo (arm64 + x86_64); single-arch for
 # the devices and the tvOS simulator.
 mkdir -p "$STAGE_DIR/fat"
 lipo -create "$(find_lib aarch64-apple-darwin)"  "$(find_lib x86_64-apple-darwin)" -output "$STAGE_DIR/fat/macos.a"
 lipo -create "$(find_lib aarch64-apple-ios-sim)" "$(find_lib x86_64-apple-ios)"    -output "$STAGE_DIR/fat/ios-sim.a"
+lipo -create "$(find_lib aarch64-apple-ios-macabi)" "$(find_lib x86_64-apple-ios-macabi)" -output "$STAGE_DIR/fat/catalyst.a"
 
 stage_slice macos    "$STAGE_DIR/fat/macos.a"
 stage_slice ios-sim  "$STAGE_DIR/fat/ios-sim.a"
+stage_slice catalyst "$STAGE_DIR/fat/catalyst.a"
 stage_slice tvos-sim "$(find_lib aarch64-apple-tvos-sim)"
 stage_slice ios      "$(find_lib aarch64-apple-ios)"
 stage_slice tvos     "$(find_lib aarch64-apple-tvos)"
@@ -188,6 +195,7 @@ xcodebuild -create-xcframework \
     -library "$STAGE_DIR/macos/libdovi.a"     -headers "$STAGE_DIR/macos/Headers" \
     -library "$STAGE_DIR/ios/libdovi.a"        -headers "$STAGE_DIR/ios/Headers" \
     -library "$STAGE_DIR/ios-sim/libdovi.a"    -headers "$STAGE_DIR/ios-sim/Headers" \
+    -library "$STAGE_DIR/catalyst/libdovi.a"   -headers "$STAGE_DIR/catalyst/Headers" \
     -library "$STAGE_DIR/tvos/libdovi.a"       -headers "$STAGE_DIR/tvos/Headers" \
     -library "$STAGE_DIR/tvos-sim/libdovi.a"   -headers "$STAGE_DIR/tvos-sim/Headers" \
     -library "$STAGE_DIR/xros/libdovi.a"       -headers "$STAGE_DIR/xros/Headers" \
