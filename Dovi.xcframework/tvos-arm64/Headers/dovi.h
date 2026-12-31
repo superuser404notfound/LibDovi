@@ -5,7 +5,7 @@
 
 
 #define RPU_PARSER_MAJOR 3
-#define RPU_PARSER_MINOR 4
+#define RPU_PARSER_MINOR 5
 #define RPU_PARSER_PATCH 0
 
 
@@ -15,6 +15,10 @@
 #include <stdbool.h>
 
 #define DoviNUM_COMPONENTS 3
+
+#define DoviLEVEL253_MAX_LENGTH 66
+
+#define DoviLEVEL253_FILLER_BYTE 85
 
 /**
  * Opaque Dolby Vision RPU.
@@ -483,6 +487,7 @@ typedef struct {
     const DoviExtMetadataBlockLevel11 *level11;
     const DoviExtMetadataBlockLevel254 *level254;
     const DoviExtMetadataBlockLevel255 *level255;
+    const DoviData *level253;
 } DoviDmData;
 
 /**
@@ -617,7 +622,7 @@ const DoviData *dovi_write_unspec62_nalu(DoviRpuOpaque *ptr);
 /**
  * # Safety
  * The struct pointer must be valid.
- * The mode must be between 0 and 4.
+ * The mode must be between 0 and 5.
  *
  * Converts the RPU to be compatible with a different Dolby Vision profile.
  * Possible modes:
@@ -625,8 +630,9 @@ const DoviData *dovi_write_unspec62_nalu(DoviRpuOpaque *ptr);
  *     - 1: Converts the RPU to be MEL compatible
  *     - 2: Converts the RPU to be profile 8.1 compatible. Both luma and chroma mapping curves are set to no-op.
  *          This mode handles source profiles 5, 7 and 8.
- *     - 3: Converts to static profile 8.4
- *     - 4: Converts to profile 8.1 preserving luma and chroma mapping. Old mode 2 behaviour.
+ *     - 3: Alias for mode 2 (profile 5 to 8.1).
+ *     - 4: Converts to static profile 8.4
+ *     - 5: Converts to profile 8.1 preserving luma and chroma mapping. Old mode 2 behaviour.
  *
  * If an error occurs, it is logged to RpuOpaque.error.
  * Returns 0 if successful, -1 otherwise.

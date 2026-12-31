@@ -2,9 +2,9 @@
 
 Written by build.sh after packaging.
 
-Built      2026-12-24T16:55:11Z
-Repo HEAD  2543e6e52708ef973f496dbaf8450aa00ebf05fb
-build.sh   sha256 5a8aad613ceda423ee81d4fca20641d80e25ccb78ba9c865e2eb4b6186556ff5
+Built      2026-12-31T07:01:35Z
+Repo HEAD  7af1242159484b6954aec4a8d7ced1ede10acc2c (build.sh differs from it)
+build.sh   sha256 9f7b67e4cb6cfe6533587cb6a26decd75ac3ec891771bbe1528025f62a47283a
 
 ## Host and toolchain
 macOS      27.2.1 (26B131), arm64
@@ -29,14 +29,14 @@ cargo      cargo 1.96.0 (30a34c682 2026-05-25)
 cargo-c    cargo-c 0.10.23+cargo-0.97.1
 
 ## Source
-dovi_tool  libdovi-3.4.0 d1abe0e27ff2c7ab3339614d06db9f8a058af6b2
+dovi_tool  libdovi-3.5.0 c0de503453dc05ad6de34052c227e9dd5d6391a0
 crate      dolby_vision, cargo cbuild --release --locked --features capi
-Cargo.lock sha256 5c9f344b8a49f684e409af8304e4e175618098c9b24ed8acafc5f1a469088814 (copy: BUILD-INFO.Cargo.lock)
+Cargo.lock sha256 12e9640c4a48cf02df4aa1b9fc7e9aa22477c7e4b9398c325d0bb70db2a2bcb3 (copy: BUILD-INFO.Cargo.lock)
 
 ## Resolved dependencies (aarch64-apple-tvos; the lock is shared by every slice)
-dolby_vision v3.4.0 (/Volumes/Dev/Dev/LibDovi-catalyst/build/dovi_tool/dolby_vision)
-├── anyhow v1.0.102
-├── bitvec v1.0.1
+dolby_vision v3.5.0 (<dovi_tool>/dolby_vision)
+├── anyhow v1.0.105
+├── bitvec v1.1.1
 │   ├── funty v2.0.0
 │   ├── radium v0.7.0
 │   ├── tap v1.0.1
@@ -45,46 +45,47 @@ dolby_vision v3.4.0 (/Volumes/Dev/Dev/LibDovi-catalyst/build/dovi_tool/dolby_vis
 ├── bitvec_helpers v4.0.2
 │   └── bitstream-io v4.10.0
 │       └── no_std_io2 v0.9.4
-│           └── memchr v2.8.0
+│           └── memchr v2.8.4
 ├── crc v3.4.0
 │   └── crc-catalog v2.5.0
-├── libc v0.2.186
-├── serde v1.0.228
-│   ├── serde_core v1.0.228
-│   └── serde_derive v1.0.228 (proc-macro)
-│       ├── proc-macro2 v1.0.106
-│       │   └── unicode-ident v1.0.24
-│       ├── quote v1.0.45
-│       │   └── proc-macro2 v1.0.106 (*)
-│       └── syn v2.0.117
-│           ├── proc-macro2 v1.0.106 (*)
-│           ├── quote v1.0.45 (*)
-│           └── unicode-ident v1.0.24
-├── serde_json v1.0.149
-│   ├── indexmap v2.14.0
-│   │   ├── equivalent v1.0.2
-│   │   └── hashbrown v0.17.1
-│   ├── itoa v1.0.18
-│   ├── memchr v2.8.0
-│   ├── serde_core v1.0.228
-│   └── zmij v1.0.21
-└── tinyvec v1.11.0
-    └── serde_core v1.0.228
+├── libc v0.2.191
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
+│       ├── proc-macro2 v1.0.107
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.107 (*)
+│       └── syn v3.0.10
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── serde_json v1.0.157
+│   ├── foldhash v0.2.0
+│   ├── indexmap v2.15.0
+│   │   ├── equivalent v1.0.3
+│   │   └── hashbrown v0.17.2
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tinyvec v1.13.3
+    └── serde_core v1.0.230
 
 ## Shipped files (sha256)
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/ios-arm64_x86_64-maccatalyst/Headers/dovi.h
-21aac16e6918e2241ad192397fe062f670ff180d0e0b1ebd86a45d8af7136b85  Dovi.xcframework/ios-arm64_x86_64-maccatalyst/libdovi.a
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/ios-arm64_x86_64-simulator/Headers/dovi.h
-4990e3dd7ad2af7e43de8b874ad3a9e2608cc7750fe746b82fd5d6a6d19600d4  Dovi.xcframework/ios-arm64_x86_64-simulator/libdovi.a
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/ios-arm64/Headers/dovi.h
-6551f2d1cbf9ee79f14c471a9441428141e093772e8fa7ef065765a06e785261  Dovi.xcframework/ios-arm64/libdovi.a
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/macos-arm64_x86_64/Headers/dovi.h
-2ba989392aca2eda731a47927bb0e65509894f59f4769e5882de76530ab536b1  Dovi.xcframework/macos-arm64_x86_64/libdovi.a
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/tvos-arm64-simulator/Headers/dovi.h
-dffba6fc6b535617a765d6371d2abc28b031633d909d048273a71bbb28f9688b  Dovi.xcframework/tvos-arm64-simulator/libdovi.a
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/tvos-arm64/Headers/dovi.h
-e81bdf1099b33f11d0d1c3f4c521644a728d5df831171f012625f7f1100a03a3  Dovi.xcframework/tvos-arm64/libdovi.a
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/xros-arm64-simulator/Headers/dovi.h
-4f18e86b0e9ab6a43425858e22d215983afdbfe28bb0dabfa3d1f7c0a309b491  Dovi.xcframework/xros-arm64-simulator/libdovi.a
-9ef6271409d990cf7d4253435bb429e13f704e212a761dd5af8fb0ffe43e24e6  Dovi.xcframework/xros-arm64/Headers/dovi.h
-187c2ccd997d5205bf094564e0a7bae604374d880874e4e2c00f298917756a7a  Dovi.xcframework/xros-arm64/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/ios-arm64_x86_64-maccatalyst/Headers/dovi.h
+f01b89606f0c035f3b862d283271d9ce1dfd9a57f0a48fab5a06a30c599d947c  Dovi.xcframework/ios-arm64_x86_64-maccatalyst/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/ios-arm64_x86_64-simulator/Headers/dovi.h
+0ef17073508811586b6b27a27b7dfa60337121e2ad6971eca8557b38a60c963d  Dovi.xcframework/ios-arm64_x86_64-simulator/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/ios-arm64/Headers/dovi.h
+2437b4c2891330e81ee2152a4fb5b5a7d90be0bebe87c979b380d209dbd97260  Dovi.xcframework/ios-arm64/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/macos-arm64_x86_64/Headers/dovi.h
+a6063709d67ec42ecba0c53d9c8174e7e6a03d08ce3bd86a85ad6ca182d65844  Dovi.xcframework/macos-arm64_x86_64/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/tvos-arm64-simulator/Headers/dovi.h
+7ad343737914f5b8ebf59e5f4aa844f8aad947abf0764e70c0ac75cededa0b46  Dovi.xcframework/tvos-arm64-simulator/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/tvos-arm64/Headers/dovi.h
+22baea32c59d2794a9701805f2424555bde03e977b55119cc073ae7f50b08109  Dovi.xcframework/tvos-arm64/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/xros-arm64-simulator/Headers/dovi.h
+f59485a1ff2d55a8cd838494e3dcd8165902ae8f0ecb2bcac7eadd53cdf61242  Dovi.xcframework/xros-arm64-simulator/libdovi.a
+4da974afa78b19fbee62b3dff3abd1704d797907324b3abff5237eaf10fec1c8  Dovi.xcframework/xros-arm64/Headers/dovi.h
+28fb9036dad15fc601c032917fa8de5a004bc9885b3a21c0b9d4c9b76f287757  Dovi.xcframework/xros-arm64/libdovi.a

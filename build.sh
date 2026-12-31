@@ -46,8 +46,8 @@ rustup target add \
     aarch64-apple-ios-macabi x86_64-apple-ios-macabi \
     x86_64-apple-darwin x86_64-apple-ios
 
-# dolby_vision 3.4.0 lives in the dovi_tool repo at tag libdovi-3.4.0
-DOVI_TAG="libdovi-3.4.0"
+# dolby_vision 3.5.0 lives in the dovi_tool repo at tag libdovi-3.5.0
+DOVI_TAG="libdovi-3.5.0"
 DOVI_REPO_DIR="$BUILD_DIR/dovi_tool"
 
 # A checkout at a different tag than the one asked for is stale: the clone below is skipped

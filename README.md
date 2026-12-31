@@ -7,7 +7,7 @@ Used by [AetherEngine](https://github.com/superuser404notfound/AetherEngine) to 
 ## Consuming
 
 ```swift
-.package(url: "https://github.com/superuser404notfound/LibDovi", from: "2.3.0"),
+.package(url: "https://github.com/superuser404notfound/LibDovi", from: "2.4.0"),
 // then add the product:
 .product(name: "Dovi", package: "LibDovi"),
 ```
@@ -37,7 +37,7 @@ Minimum deployment tvOS 17.0 / iOS 16.0 / visionOS 1.0. Mac Catalyst follows the
 
 ## Rebuilding
 
-`./build.sh` cross-compiles libdovi (`dolby_vision` 3.4.0, `capi` feature) via `cargo-c` for each slice and assembles the XCFramework. Requires Rust stable (the tvOS, visionOS and Mac Catalyst targets are tier-2 with prebuilt std) and `cargo-c`:
+`./build.sh` cross-compiles libdovi (`dolby_vision` 3.5.0, `capi` feature) via `cargo-c` for each slice and assembles the XCFramework. Requires Rust stable (the tvOS, visionOS and Mac Catalyst targets are tier-2 with prebuilt std) and `cargo-c`:
 
 ```sh
 rustup target add aarch64-apple-tvos aarch64-apple-tvos-sim \
